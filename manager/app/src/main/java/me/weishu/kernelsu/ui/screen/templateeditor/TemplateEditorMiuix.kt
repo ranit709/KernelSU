@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.screen.templateeditor
 
+import me.weishu.kernelsu.ui.component.appBackground
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -68,6 +69,8 @@ fun TemplateEditorScreenMiuix(
     val barColor = if (blurActive) Color.Transparent else colorScheme.surface
 
     Scaffold(
+        modifier = Modifier.appBackground(),
+        containerColor = Color.Transparent,
         topBar = {
             TopBar(
                 title = if (state.isCreation) {

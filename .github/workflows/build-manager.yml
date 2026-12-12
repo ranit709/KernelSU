@@ -36,6 +36,7 @@ on:
       - 'Cargo.lock'
       - 'Cargo.toml'
   workflow_call:
+  workflow_dispatch:
 
 jobs:
   generate-key:
@@ -68,15 +69,23 @@ jobs:
 
           echo "keystore=$(base64 -w 0 pr-key.jks)" >> $GITHUB_OUTPUT
 
+      - name: Load own keystore
+        if: github.event_name != 'pull_request'
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+        run: |
+          test -n "$KEYSTORE" || { echo "Add the KEYSTORE secrets first"; exit 1; }
+          echo "$KEYSTORE" | base64 -d > pr-key.jks
+
       - name: Extract certificate hash and size
-        if: github.event_name == 'pull_request'
         id: extract
         env:
-          STORE_PASS: ${{ steps.gen.outputs.keystore_password }}
+          STORE_PASS: ${{ steps.gen.outputs.keystore_password || secrets.KEYSTORE_PASSWORD }}
+          ALIAS: ${{ github.event_name == 'pull_request' && 'pr-key' || secrets.KEY_ALIAS }}
         run: |
           # Export DER certificate
           keytool -exportcert \
-            -alias pr-key \
+            -alias "$ALIAS" \
             -keystore pr-key.jks \
             -storepass "$STORE_PASS" \
             -file pr-cert.der

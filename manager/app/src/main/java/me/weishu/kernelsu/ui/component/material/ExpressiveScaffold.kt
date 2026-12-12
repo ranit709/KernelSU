@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.component.material
 
+import me.weishu.kernelsu.ui.component.appBackground
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.FabPosition
@@ -27,13 +28,13 @@ fun ExpressiveScaffold(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.appBackground(),
         topBar = topBar,
         bottomBar = bottomBar,
         snackbarHost = snackbarHost,
         floatingActionButton = floatingActionButton,
         floatingActionButtonPosition = floatingActionButtonPosition,
-        containerColor = containerColor,
+        containerColor = Color.Transparent,
         contentColor = contentColor,
         contentWindowInsets = contentWindowInsets,
         content = content,
@@ -42,7 +43,7 @@ fun ExpressiveScaffold(
 
 @Composable
 fun expressiveTopAppBarColors(
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f),
     scrolledContainerColor: Color = containerColor,
 ): TopAppBarColors = TopAppBarDefaults.topAppBarColors(
     containerColor = containerColor,

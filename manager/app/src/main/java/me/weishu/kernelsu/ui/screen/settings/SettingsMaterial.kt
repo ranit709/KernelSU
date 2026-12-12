@@ -1,5 +1,8 @@
 package me.weishu.kernelsu.ui.screen.settings
 
+import me.weishu.kernelsu.ui.util.LauncherIcon
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -81,6 +84,9 @@ fun SettingPagerMaterial(
         onDismissRequest = { showUninstallDialog.value = false }
     )
 
+    val context = LocalContext.current
+    var bubbleIcon by remember { mutableStateOf(LauncherIcon.isBubble(context)) }
+
     ExpressiveScaffold(
         topBar = {
             TopBar(scrollBehavior = scrollBehavior)
@@ -94,35 +100,21 @@ fun SettingPagerMaterial(
                 .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .verticalScroll(rememberScrollState())
         ) {
-            KsuIsValid {
-                SegmentedColumn(
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
-                    content = listOf(
-                        {
-                            SegmentedSwitchItem(
-                                icon = Icons.Filled.SystemUpdate,
-                                title = stringResource(id = R.string.settings_check_update),
-                                summary = stringResource(id = R.string.settings_check_update_summary),
-                                checked = uiState.checkUpdate,
-                                onCheckedChange = actions.onSetCheckUpdate
-                            )
-                        },
-                        {
-                            SegmentedSwitchItem(
-                                icon = Icons.Filled.SystemUpdateAlt,
-                                title = stringResource(id = R.string.settings_module_check_update),
-                                summary = stringResource(id = R.string.settings_check_update_summary),
-                                checked = uiState.checkModuleUpdate,
-                                onCheckedChange = actions.onSetCheckModuleUpdate
-                            )
-                        }
-                    )
-                )
-            }
-
             SegmentedColumn(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
                 content = buildList {
+                    add {
+                        SegmentedSwitchItem(
+                            icon = Icons.Filled.Apps,
+                            title = stringResource(id = R.string.settings_change_icon),
+                            summary = stringResource(id = R.string.settings_change_icon_summary),
+                            checked = bubbleIcon,
+                            onCheckedChange = {
+                                LauncherIcon.setBubble(context, it)
+                                bubbleIcon = it
+                            }
+                        )
+                    }
                     add {
                         SegmentedDropdownItem(
                             icon = Icons.Filled.DisplaySettings,

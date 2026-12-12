@@ -1,5 +1,12 @@
 package me.weishu.kernelsu.ui.screen.settings
 
+import me.weishu.kernelsu.ui.component.appBackground
+import me.weishu.kernelsu.ui.util.LauncherIcon
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -82,7 +89,12 @@ fun SettingPagerMiuix(
     val showUninstallDialog = rememberSaveable { mutableStateOf(false) }
     val showSendLogDialog = rememberSaveable { mutableStateOf(false) }
 
+    val context = LocalContext.current
+    var bubbleIcon by remember { mutableStateOf(LauncherIcon.isBubble(context)) }
+
     Scaffold(
+        modifier = Modifier.appBackground(),
+        containerColor = Color.Transparent,
         topBar = {
             BlurredBar(backdrop) {
                 TopAppBar(
@@ -113,42 +125,22 @@ fun SettingPagerMiuix(
                             .fillMaxWidth(),
                     ) {
                         SwitchPreference(
-                            title = stringResource(id = R.string.settings_check_update),
-                            summary = stringResource(id = R.string.settings_check_update_summary),
+                            title = stringResource(id = R.string.settings_change_icon),
+                            summary = stringResource(id = R.string.settings_change_icon_summary),
                             startAction = {
                                 Icon(
-                                    Icons.Rounded.SystemUpdate,
+                                    Icons.Rounded.Apps,
                                     modifier = Modifier.padding(end = 6.dp),
-                                    contentDescription = stringResource(id = R.string.settings_check_update),
+                                    contentDescription = stringResource(id = R.string.settings_change_icon),
                                     tint = colorScheme.onBackground
                                 )
                             },
-                            checked = uiState.checkUpdate,
-                            onCheckedChange = actions.onSetCheckUpdate
+                            checked = bubbleIcon,
+                            onCheckedChange = {
+                                LauncherIcon.setBubble(context, it)
+                                bubbleIcon = it
+                            }
                         )
-                        KsuIsValid {
-                            SwitchPreference(
-                                title = stringResource(id = R.string.settings_module_check_update),
-                                summary = stringResource(id = R.string.settings_check_update_summary),
-                                startAction = {
-                                    Icon(
-                                        Icons.Rounded.SystemUpdateAlt,
-                                        modifier = Modifier.padding(end = 6.dp),
-                                        contentDescription = stringResource(id = R.string.settings_check_update),
-                                        tint = colorScheme.onBackground
-                                    )
-                                },
-                                checked = uiState.checkModuleUpdate,
-                                onCheckedChange = actions.onSetCheckModuleUpdate
-                            )
-                        }
-                    }
-
-                    Card(
-                        modifier = Modifier
-                            .padding(top = 12.dp)
-                            .fillMaxWidth(),
-                    ) {
                         OverlayDropdownPreference(
                             title = stringResource(id = R.string.settings_ui_mode),
                             summary = stringResource(id = R.string.settings_ui_mode_summary),

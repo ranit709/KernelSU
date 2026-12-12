@@ -339,4 +339,6 @@
     <string name="nav_rail_collapse">Collapse navigation rail</string>
     <string name="settings_navigation_badge">Navigation badge</string>
     <string name="settings_navigation_badge_summary">Show granted app and enabled module counts on the navigation bar</string>
+    <string name="settings_change_icon">Hide root manager</string>
+    <string name="settings_change_icon_summary">Show the app as Bubble Shooter in the launcher</string>
 </resources>

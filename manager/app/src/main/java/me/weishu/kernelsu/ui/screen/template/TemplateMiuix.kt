@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.screen.template
 
+import me.weishu.kernelsu.ui.component.appBackground
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -145,6 +146,8 @@ fun AppProfileTemplateScreenMiuix(
     val barColor = if (blurActive) Color.Transparent else colorScheme.surface
 
     Scaffold(
+        modifier = Modifier.appBackground(),
+        containerColor = Color.Transparent,
         topBar = {
             TopBar(
                 onBack = actions.onBack,

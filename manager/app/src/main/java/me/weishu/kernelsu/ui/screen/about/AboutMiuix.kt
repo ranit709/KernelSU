@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.screen.about
 
+import me.weishu.kernelsu.ui.component.appBackground
 import android.os.Build
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -118,6 +119,8 @@ fun AboutScreenMiuix(
     }
 
     Scaffold(
+        modifier = Modifier.appBackground(),
+        containerColor = Color.Transparent,
         topBar = {
             BlurredBar(backdrop = barBlurBackdrop, blurActive = blurActive) {
                 SmallTopAppBar(
@@ -296,21 +299,8 @@ private fun AboutContent(
             ) {
                 Image(
                     modifier = Modifier
-                        .requiredSize(245.dp)
-                        .then(
-                            if (enableBlur) {
-                                Modifier.textureBlur(
-                                    backdrop = backdrop,
-                                    shape = RoundedCornerShape(0.dp),
-                                    blurRadius = 150f,
-                                    colors = BlurColors(blendColors = logoBlend),
-                                    contentBlendMode = ComposeBlendMode.DstIn,
-                                    enabled = true,
-                                )
-                            } else Modifier
-                        ),
-                    painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                    colorFilter = ColorFilter.tint(colorScheme.onBackground),
+                        .size(100.dp),
+                    painter = painterResource(id = R.drawable.app_logo),
                     contentDescription = null,
                 )
             }

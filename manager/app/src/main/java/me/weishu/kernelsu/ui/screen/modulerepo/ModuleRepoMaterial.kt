@@ -1037,26 +1037,12 @@ fun InfoPage(
                         .padding(horizontal = 16.dp)
                         .padding(bottom = 8.dp),
                     content = authors.map { author ->
-                        { InfoLinkItem(author.name, null, author.link, uriHandler) }
+                        { InfoLinkItem(author.name, null, null, uriHandler) }
                     }
                 )
             }
         }
         if (detail != null) {
-            item {
-                SegmentedColumn(
-                    title = stringResource(R.string.module_repos_source_code),
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    content = listOf {
-                        InfoLinkItem(
-                            headline = detail.sourceFullName,
-                            supporting = stringResource(R.string.module_repo_source_commit, detail.sourceCommit.take(12)),
-                            url = detail.sourceUrl,
-                            uriHandler = uriHandler,
-                        )
-                    }
-                )
-            }
             item {
                 val versionText = "${detail.module.latestVersion} (${detail.module.latestVersionCode})"
                 SegmentedColumn(

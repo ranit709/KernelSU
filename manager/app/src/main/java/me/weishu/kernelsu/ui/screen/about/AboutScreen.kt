@@ -14,16 +14,11 @@ import me.weishu.kernelsu.ui.navigation3.LocalNavigator
 fun AboutScreen() {
     val navigator = LocalNavigator.current
     val uriHandler = LocalUriHandler.current
-    val htmlString = stringResource(
-        id = R.string.about_source_code,
-        "<b><a href=\"https://github.com/tiann/KernelSU\">GitHub</a></b>",
-        "<b><a href=\"https://t.me/KernelSU\">Telegram</a></b>"
-    )
     val state = AboutUiState(
         title = stringResource(R.string.about),
         appName = stringResource(R.string.app_name),
-        versionName = BuildConfig.VERSION_NAME,
-        links = extractLinks(htmlString),
+        versionName = BuildConfig.VERSION_NAME + "\nBased on KernelSU · GPL-3.0",
+        links = emptyList(),
     )
     val actions = AboutScreenActions(
         onBack = dropUnlessResumed { navigator.pop() },

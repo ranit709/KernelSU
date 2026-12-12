@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.screen.modulerepo
 
+import me.weishu.kernelsu.ui.component.appBackground
 import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
@@ -156,6 +157,8 @@ fun ModuleRepoScreenMiuix(
     val barColor = if (blurActive) Color.Transparent else colorScheme.surface
 
     Scaffold(
+        modifier = Modifier.appBackground(),
+        containerColor = Color.Transparent,
         topBar = {
             BlurredBar(backdrop) {
                 searchStatus.TopAppBarAnim(backgroundColor = barColor) {
@@ -1171,27 +1174,12 @@ fun InfoPage(
                     InfoCardMiuix(
                         title = stringResource(R.string.module_author),
                         rows = authors.map { author ->
-                            { InfoRowMiuix(author.name, null, author.link, actionIconTint, secondaryContainer, uriHandler) }
+                            { InfoRowMiuix(author.name, null, null, actionIconTint, secondaryContainer, uriHandler) }
                         }
                     )
                 }
             }
             if (detail != null) {
-                item {
-                    InfoCardMiuix(
-                        title = stringResource(R.string.module_repos_source_code),
-                        rows = listOf {
-                            InfoRowMiuix(
-                                detail.sourceFullName,
-                                stringResource(R.string.module_repo_source_commit, detail.sourceCommit.take(12)),
-                                detail.sourceUrl,
-                                actionIconTint,
-                                secondaryContainer,
-                                uriHandler
-                            )
-                        }
-                    )
-                }
                 item {
                     val versionText = "${detail.module.latestVersion} (${detail.module.latestVersionCode})"
                     InfoCardMiuix(
@@ -1297,6 +1285,8 @@ fun ModuleRepoDetailScreenMiuix(
     val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
+        modifier = Modifier.appBackground(),
+        containerColor = Color.Transparent,
         topBar = {
             BlurredBar(backdrop) {
                 TopAppBar(
