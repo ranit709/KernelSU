@@ -33,7 +33,7 @@ fun ExpressiveScaffold(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     // Android 12+ can blur; older versions keep solid cards.
-    val backdrop = if (isRenderEffectSupported()) rememberLayerBackdrop() else null
+    val backdrop = if (GlassConfig.enabled && isRenderEffectSupported()) rememberLayerBackdrop() else null
     Box(modifier = modifier, propagateMinConstraints = true) {
         Box(
             Modifier

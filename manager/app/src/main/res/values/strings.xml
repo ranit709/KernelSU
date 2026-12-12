@@ -341,4 +341,13 @@
     <string name="settings_navigation_badge_summary">Show granted app and enabled module counts on the navigation bar</string>
     <string name="settings_change_icon">Hide root manager</string>
     <string name="settings_change_icon_summary">Show the app as Bubble Shooter in the launcher</string>
+    <string name="glass_title">Liquid glass</string>
+    <string name="glass_summary">Turn the glass effect on or off</string>
+    <string name="glass_opacity">Card colour strength</string>
+    <string name="glass_blur">Blur</string>
+    <string name="glass_refraction">Refraction</string>
+    <string name="glass_border">Border brightness</string>
+    <string name="glass_saturation">Colour saturation</string>
+    <string name="glass_dim">Background dim</string>
+    <string name="glass_reset">Reset to default</string>
 </resources>

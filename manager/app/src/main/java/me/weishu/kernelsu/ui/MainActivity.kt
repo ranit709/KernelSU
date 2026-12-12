@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui
 
+import me.weishu.kernelsu.ui.component.material.GlassConfig
 import top.yukonga.miuix.kmp.shader.isRenderEffectSupported
 import me.weishu.kernelsu.ui.component.material.LocalGlassBackdrop
 import me.weishu.kernelsu.ui.component.appBackground
@@ -246,7 +247,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    val glassBackdrop = if (isRenderEffectSupported()) rememberLayerBackdrop() else null
+                    val glassBackdrop = if (GlassConfig.enabled && isRenderEffectSupported()) rememberLayerBackdrop() else null
                     if (glassBackdrop != null) {
                         Box(Modifier.fillMaxSize().layerBackdrop(glassBackdrop).appBackground())
                     }

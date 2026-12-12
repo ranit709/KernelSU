@@ -61,4 +61,13 @@
     <string name="require_kernel_version_gki">কার্নেল আপডেট করা প্রয়োজন।</string>
     <string name="settings_change_icon">Hide root manager</string>
     <string name="settings_change_icon_summary">অন করলে অ্যাপের নাম ও লোগো Bubble Shooter হবে</string>
+    <string name="glass_title">লিকুইড গ্লাস</string>
+    <string name="glass_summary">গ্লাস ইফেক্ট চালু বা বন্ধ করুন</string>
+    <string name="glass_opacity">কার্ডের রঙের ঘনত্ব</string>
+    <string name="glass_blur">ঝাপসা</string>
+    <string name="glass_refraction">আলোর বাঁক</string>
+    <string name="glass_border">বর্ডারের উজ্জ্বলতা</string>
+    <string name="glass_saturation">রঙের গাঢ়তা</string>
+    <string name="glass_dim">ছবির অন্ধকার</string>
+    <string name="glass_reset">আগের মতো করুন</string>
 </resources>

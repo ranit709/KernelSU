@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.screen.settings
 
+import me.weishu.kernelsu.ui.component.material.GlassSettingsMaterial
 import me.weishu.kernelsu.ui.util.LauncherIcon
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.icons.filled.Apps
@@ -100,6 +101,8 @@ fun SettingPagerMaterial(
                 .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .verticalScroll(rememberScrollState())
         ) {
+            GlassSettingsMaterial(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp))
+
             SegmentedColumn(
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 13.dp),
                 content = buildList {

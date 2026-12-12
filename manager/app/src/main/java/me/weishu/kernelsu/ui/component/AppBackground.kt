@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.component
 
+import me.weishu.kernelsu.ui.component.material.GlassConfig
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
@@ -11,10 +12,17 @@ import androidx.compose.ui.res.painterResource
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.theme.isInDarkTheme
 
-/** Picture behind a screen, veiled so that text stays readable in both themes. */
+/** Wash over the picture so that text stays readable in both themes. */
+@Composable
+fun backgroundVeil(): Color {
+    val dim = GlassConfig.dim.value
+    return if (isInDarkTheme()) Color.Black.copy(alpha = dim) else Color.White.copy(alpha = (dim + 0.17f).coerceAtMost(1f))
+}
+
+/** Picture behind a screen. */
 @Composable
 fun Modifier.appBackground(): Modifier {
-    val veil = if (isInDarkTheme()) Color.Black.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.35f)
+    val veil = backgroundVeil()
     // paint() does not clip, and a cropped picture would spill onto the neighbouring page.
     return this
         .clipToBounds()
