@@ -1,5 +1,10 @@
 package me.weishu.kernelsu.ui.component.material
 
+import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.shader.isRenderEffectSupported
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.Box
 import me.weishu.kernelsu.ui.component.appBackground
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -27,24 +32,35 @@ fun ExpressiveScaffold(
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    Scaffold(
-        modifier = modifier.appBackground(),
-        topBar = topBar,
-        bottomBar = bottomBar,
-        snackbarHost = snackbarHost,
-        floatingActionButton = floatingActionButton,
-        floatingActionButtonPosition = floatingActionButtonPosition,
-        containerColor = Color.Transparent,
-        contentColor = contentColor,
-        contentWindowInsets = contentWindowInsets,
-        content = content,
-    )
+    // Android 12+ can blur; older versions keep solid cards.
+    val backdrop = if (isRenderEffectSupported()) rememberLayerBackdrop() else null
+    Box(modifier = modifier, propagateMinConstraints = true) {
+        Box(
+            Modifier
+                .matchParentSize()
+                .then(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier)
+                .appBackground()
+        )
+        CompositionLocalProvider(LocalGlassBackdrop provides backdrop) {
+            Scaffold(
+                topBar = topBar,
+                bottomBar = bottomBar,
+                snackbarHost = snackbarHost,
+                floatingActionButton = floatingActionButton,
+                floatingActionButtonPosition = floatingActionButtonPosition,
+                containerColor = Color.Transparent,
+                contentColor = contentColor,
+                contentWindowInsets = contentWindowInsets,
+                content = content,
+            )
+        }
+    }
 }
 
 @Composable
 fun expressiveTopAppBarColors(
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f),
-    scrolledContainerColor: Color = containerColor,
+    containerColor: Color = Color.Transparent,
+    scrolledContainerColor: Color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.7f),
 ): TopAppBarColors = TopAppBarDefaults.topAppBarColors(
     containerColor = containerColor,
     scrolledContainerColor = scrolledContainerColor,

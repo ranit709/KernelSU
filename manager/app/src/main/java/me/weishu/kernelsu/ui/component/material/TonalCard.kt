@@ -28,8 +28,11 @@ fun TonalCard(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable () -> Unit,
 ) {
+    val glass = LocalGlassBackdrop.current != null
+    @Suppress("NAME_SHADOWING")
+    val modifier = modifier.liquidGlass(shape, containerColor)
     val colors = CardDefaults.cardColors(
-        containerColor = containerColor,
+        containerColor = if (glass) Color.Transparent else containerColor,
         contentColor = contentColor,
     )
     when {

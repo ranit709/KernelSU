@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.component.material
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -83,8 +84,8 @@ annotation class SegmentedColumnDsl
 
 @Composable
 private fun defaultSegmentedColors(): ListItemColors = ListItemDefaults.segmentedColors(
-    containerColor = colorScheme.surfaceBright,
-    disabledContainerColor = colorScheme.surfaceBright,
+    containerColor = if (LocalGlassBackdrop.current != null) Color.Transparent else colorScheme.surfaceBright,
+    disabledContainerColor = if (LocalGlassBackdrop.current != null) Color.Transparent else colorScheme.surfaceBright,
     supportingContentColor = colorScheme.onSurfaceVariant
 )
 
@@ -274,8 +275,8 @@ fun SegmentedItemContainer(
 ) {
     val shapes = LocalListItemShapes.current ?: ListItemDefaults.segmentedShapes(0, 1)
     Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = colorScheme.surfaceBright,
+        modifier = modifier.fillMaxWidth().liquidGlass(shapes.shape, colorScheme.surfaceBright),
+        color = if (LocalGlassBackdrop.current != null) Color.Transparent else colorScheme.surfaceBright,
         shape = shapes.shape,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -305,7 +306,7 @@ fun SegmentedListItem(
         colors = colors,
         interactionSource = interactionSource,
         shapes = LocalListItemShapes.current ?: ListItemDefaults.segmentedShapes(0, 1),
-        modifier = modifier,
+        modifier = modifier.liquidGlass((LocalListItemShapes.current ?: ListItemDefaults.segmentedShapes(0, 1)).shape, colorScheme.surfaceBright),
         leadingContent = leadingContent,
         trailingContent = trailingContent,
         overlineContent = overlineContent,
@@ -334,7 +335,7 @@ fun SegmentedListItem(
         checked = checked,
         onCheckedChange = onCheckedChange,
         shapes = LocalListItemShapes.current ?: ListItemDefaults.segmentedShapes(0, 1),
-        modifier = modifier,
+        modifier = modifier.liquidGlass((LocalListItemShapes.current ?: ListItemDefaults.segmentedShapes(0, 1)).shape, colorScheme.surfaceBright),
         enabled = enabled,
         colors = colors,
         interactionSource = interactionSource,
@@ -367,7 +368,7 @@ fun SegmentedListItem(
         selected = selected,
         onClick = onClick,
         shapes = LocalListItemShapes.current ?: ListItemDefaults.segmentedShapes(0, 1),
-        modifier = modifier,
+        modifier = modifier.liquidGlass((LocalListItemShapes.current ?: ListItemDefaults.segmentedShapes(0, 1)).shape, colorScheme.surfaceBright),
         enabled = enabled,
         colors = colors,
         interactionSource = interactionSource,
