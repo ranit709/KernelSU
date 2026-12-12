@@ -1,5 +1,9 @@
 package me.weishu.kernelsu.ui
 
+import top.yukonga.miuix.kmp.shader.isRenderEffectSupported
+import me.weishu.kernelsu.ui.component.material.LocalGlassBackdrop
+import me.weishu.kernelsu.ui.component.appBackground
+import androidx.compose.foundation.layout.fillMaxSize
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
@@ -242,12 +246,18 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    when (uiMode) {
-                        UiMode.Material -> androidx.compose.material3.Scaffold(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer
-                        ) { navDisplay() }
+                    val glassBackdrop = if (isRenderEffectSupported()) rememberLayerBackdrop() else null
+                    if (glassBackdrop != null) {
+                        Box(Modifier.fillMaxSize().layerBackdrop(glassBackdrop).appBackground())
+                    }
+                    CompositionLocalProvider(LocalGlassBackdrop provides glassBackdrop) {
+                        when (uiMode) {
+                            UiMode.Material -> androidx.compose.material3.Scaffold(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainer
+                            ) { navDisplay() }
 
-                        UiMode.Miuix -> Scaffold { navDisplay() }
+                            UiMode.Miuix -> Scaffold { navDisplay() }
+                        }
                     }
                     SideEffect { contentReady = true }
                 }

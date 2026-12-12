@@ -1,5 +1,11 @@
 package me.weishu.kernelsu.ui.util
 
+import me.weishu.kernelsu.ui.theme.isInDarkTheme
+import me.weishu.kernelsu.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -13,11 +19,19 @@ import top.yukonga.miuix.kmp.shader.isRenderEffectSupported
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
-fun rememberBlurBackdrop(enableBlur: Boolean): LayerBackdrop? {
-    if (!enableBlur || !isRenderEffectSupported()) return null
-    val surfaceColor = MiuixTheme.colorScheme.surface
+fun rememberBlurBackdrop(@Suppress("UNUSED_PARAMETER") enableBlur: Boolean): LayerBackdrop? {
+    // Bars stay see-through over the picture whatever the blur setting says.
+    if (!isRenderEffectSupported()) return null
+    val picture = painterResource(R.drawable.app_background)
+    val veil = if (isInDarkTheme()) Color.Black.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.35f)
     return rememberLayerBackdrop {
-        drawRect(surfaceColor)
+        val source = picture.intrinsicSize
+        val scale = maxOf(size.width / source.width, size.height / source.height)
+        val cropped = Size(source.width * scale, source.height * scale)
+        translate((size.width - cropped.width) / 2f, (size.height - cropped.height) / 2f) {
+            with(picture) { draw(cropped) }
+        }
+        drawRect(veil)
         drawContent()
     }
 }
@@ -36,7 +50,7 @@ fun BlurredBar(
                 blurRadius = 25f,
                 colors = BlurColors(
                     blendColors = listOf(
-                        BlendColorEntry(color = MiuixTheme.colorScheme.surface.copy(0.87f)),
+                        BlendColorEntry(color = MiuixTheme.colorScheme.surface.copy(0.3f)),
                     ),
                 ),
             )
