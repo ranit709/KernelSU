@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.screen.colorpalette
 
+import me.weishu.kernelsu.ui.component.miuix.GlassSettingsMiuix
 import me.weishu.kernelsu.ui.component.appBackground
 import android.annotation.SuppressLint
 import android.os.Build
@@ -181,6 +182,8 @@ fun ColorPaletteScreenMiuix(
                             actions.onSetThemeMode(index)
                         },
                     )
+
+                    GlassSettingsMiuix()
 
                     Card(
                         modifier = Modifier

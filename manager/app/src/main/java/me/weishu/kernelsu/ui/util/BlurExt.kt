@@ -27,7 +27,7 @@ import top.yukonga.miuix.kmp.shader.isRenderEffectSupported
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
-private fun rememberPicture(): DrawScope.(Size) -> Unit {
+internal fun rememberPicture(): DrawScope.(Size) -> Unit {
     val picture = painterResource(R.drawable.app_background)
     val veil = backgroundVeil()
     return { area ->

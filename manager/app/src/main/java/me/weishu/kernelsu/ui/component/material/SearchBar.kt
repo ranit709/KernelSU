@@ -1,5 +1,7 @@
 package me.weishu.kernelsu.ui.component.material
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.shape.CircleShape
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -197,11 +199,15 @@ fun SearchAppBar(
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                     .padding(horizontal = 16.dp)
-                    .padding(bottom = 13.dp),
+                    .padding(bottom = 13.dp)
+                    .liquidGlass(CircleShape, MaterialTheme.colorScheme.surfaceContainerHighest),
 
                 state = searchBarState,
                 inputField = inputField,
-                colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+                colors = SearchBarDefaults.colors(
+                    containerColor = if (LocalGlassBackdrop.current != null) Color.Transparent
+                    else MaterialTheme.colorScheme.surfaceContainerHighest
+                ),
             )
         }
     }

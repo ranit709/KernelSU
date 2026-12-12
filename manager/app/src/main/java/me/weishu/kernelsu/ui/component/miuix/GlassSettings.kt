@@ -1,5 +1,8 @@
 package me.weishu.kernelsu.ui.component.miuix
 
+import me.weishu.kernelsu.ui.component.material.holdPages
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,12 +29,27 @@ fun GlassSettingsMiuix() {
         )
         GlassConfig.options.forEach { option ->
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                Text(stringResource(option.label) + "  " + String.format(Locale.US, "%.2f", option.value))
+                val step = (option.range.endInclusive - option.range.start) / 20f
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = stringResource(option.label) + "  " + String.format(Locale.US, "%.2f", option.value),
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(
+                        text = "−",
+                        onClick = { option.value = (option.value - step).coerceIn(option.range) },
+                    )
+                    TextButton(
+                        text = "+",
+                        onClick = { option.value = (option.value + step).coerceIn(option.range) },
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
                 Slider(
                     value = option.value,
                     onValueChange = { option.value = it },
                     valueRange = option.range,
-                    modifier = Modifier.padding(top = 6.dp),
+                    modifier = Modifier.padding(top = 6.dp).holdPages(),
                 )
             }
         }

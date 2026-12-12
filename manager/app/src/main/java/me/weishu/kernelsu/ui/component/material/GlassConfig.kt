@@ -37,6 +37,9 @@ object GlassConfig {
             prefs.edit().putBoolean("enabled", new).apply()
         }
 
+    /** True while a finger is on a slider, so that the pages underneath stay put. */
+    var sliding by mutableStateOf(false)
+
     fun reset() {
         enabled = true
         options.forEach { it.value = it.default }

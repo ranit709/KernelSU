@@ -1,6 +1,5 @@
 package me.weishu.kernelsu.ui.screen.settings
 
-import me.weishu.kernelsu.ui.component.miuix.GlassSettingsMiuix
 import me.weishu.kernelsu.ui.component.appBackground
 import me.weishu.kernelsu.ui.util.LauncherIcon
 import androidx.compose.ui.platform.LocalContext
@@ -120,8 +119,6 @@ fun SettingPagerMiuix(
                 overscrollEffect = null,
             ) {
                 item {
-                    GlassSettingsMiuix()
-
                     Card(
                         modifier = Modifier
                             .padding(top = 12.dp)

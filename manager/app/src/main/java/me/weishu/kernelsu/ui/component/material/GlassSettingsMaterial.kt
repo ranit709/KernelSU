@@ -31,7 +31,7 @@ fun GlassSettingsMaterial(modifier: Modifier = Modifier) {
             }
             GlassConfig.options.forEach { option ->
                 Text(stringResource(option.label) + "  " + String.format(Locale.US, "%.2f", option.value))
-                Slider(value = option.value, onValueChange = { option.value = it }, valueRange = option.range)
+                Slider(value = option.value, onValueChange = { option.value = it }, valueRange = option.range, modifier = Modifier.holdPages())
             }
             TextButton(onClick = { GlassConfig.reset() }) { Text(stringResource(R.string.glass_reset)) }
         }

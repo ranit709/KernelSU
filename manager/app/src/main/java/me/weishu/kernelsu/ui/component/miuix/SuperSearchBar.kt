@@ -1,5 +1,12 @@
 package me.weishu.kernelsu.ui.component.miuix
 
+import androidx.compose.ui.geometry.toRect
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.Color
+import me.weishu.kernelsu.ui.util.rememberPicture
+import me.weishu.kernelsu.ui.component.material.liquidGlass
+import me.weishu.kernelsu.ui.component.material.LocalGlassBackdrop
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -98,6 +105,12 @@ internal fun Modifier.deferredTopPadding(top: () -> Dp): Modifier = layout { mea
     }
 }
 
+@Composable
+private fun Modifier.searchPane(): Modifier {
+    val color = colorScheme.surfaceContainerHigh
+    return if (LocalGlassBackdrop.current != null) liquidGlass(CircleShape, color) else background(color, CircleShape)
+}
+
 // Search Box Composable
 @Composable
 fun SearchStatus.SearchBox(
@@ -135,13 +148,21 @@ fun SearchStatus.SearchPager(
         animationSpec = tween(200, easing = FastOutSlowInEasing),
         label = "SearchPagerSurfaceAlpha"
     )
-    val surfaceColor = colorScheme.surface
+    val picture = rememberPicture()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .zIndex(5f)
-            .drawBehind { drawRect(surfaceColor.copy(alpha = surfaceAlpha)) }
+            .drawBehind {
+                if (surfaceAlpha > 0f) {
+                    drawIntoCanvas { canvas ->
+                        canvas.saveLayer(size.toRect(), Paint().apply { alpha = surfaceAlpha })
+                        picture(size)
+                        canvas.restore()
+                    }
+                }
+            }
             .semantics { onClick { false } }
             .then(
                 if (!searchStatus.isCollapsed()) {
@@ -159,20 +180,12 @@ fun SearchStatus.SearchPager(
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(top = topPadding)
-                .then(
-                    if (!searchStatus.isCollapsed()) Modifier.background(colorScheme.surface)
-                    else Modifier
-                ),
+                .padding(top = topPadding),
             horizontalArrangement = Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (!searchStatus.isCollapsed()) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .background(colorScheme.surface)
-                ) {
+                Box(modifier = Modifier.weight(1f)) {
                     expandBar(searchStatus, onSearchStatusChange, searchBarTopPadding)
                 }
             }
@@ -269,7 +282,7 @@ fun SearchBar(
             .padding(horizontal = 12.dp)
             .padding(top = searchBarTopPadding, bottom = 6.dp)
             .heightIn(min = 45.dp)
-            .background(colorScheme.surfaceContainerHigh, CircleShape)
+            .searchPane()
             .focusRequester(focusRequester),
         decorationBox = { innerTextField ->
             Row(
@@ -324,6 +337,7 @@ fun SearchBarFake(
     label: String,
     searchBarTopPadding: Dp = 12.dp,
 ) {
+    val glass = LocalGlassBackdrop.current != null
     InputField(
         query = "",
         onQueryChange = { },
@@ -341,7 +355,9 @@ fun SearchBarFake(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp)
-            .padding(top = searchBarTopPadding, bottom = 6.dp),
+            .padding(top = searchBarTopPadding, bottom = 6.dp)
+            .then(if (glass) Modifier.liquidGlass(CircleShape, colorScheme.surfaceContainerHigh) else Modifier),
+        color = if (glass) Color.Transparent else colorScheme.surfaceContainerHigh,
         onSearch = { },
         enabled = false,
         expanded = false,

@@ -1,5 +1,6 @@
 package me.weishu.kernelsu.ui.screen.colorpalette
 
+import me.weishu.kernelsu.ui.component.material.GlassSettingsMaterial
 import android.annotation.SuppressLint
 import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
@@ -236,6 +237,10 @@ fun ColorPaletteScreenMaterial(
                         }
                     }
                 }
+            }
+
+            item {
+                GlassSettingsMaterial(Modifier.padding(horizontal = 16.dp))
             }
 
             item {
